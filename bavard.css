@@ -1,0 +1,520 @@
+/* ============================================================
+   bavard.css · V2 · Les Conseils Du Bavard
+   Un seul fichier pour tout le site. L'univers se choisit sur <html> :
+   <html lang="fr" data-univers="conseil">   ou   data-univers="missions"
+   ============================================================ */
+
+/* ---------- 0. Police des titres (auto-hébergée, SIL OFL 1.1) ---------- */
+/* Police Bricolage : à réactiver quand fonts/bricolage-titres.woff2 sera ajouté
+@font-face{
+  font-family:"Bricolage";
+  src:url("/fonts/bricolage-titres.woff2") format("woff2");
+  font-weight:200 800; font-stretch:75% 100%;
+  font-display:swap;
+}
+*/
+
+/* ---------- 1. Jetons : charte + univers CONSEIL (défaut) ---------- */
+:root{
+  /* charte */
+  --canard:#0F6B6B; --canard-fonce:#0B5252; --soleil:#F2B630;
+  --encre:#22302F; --creme:#F7F4EE; --nuit:#2B3231;
+  --ambre:#8A5A00;            /* le soleil quand il doit être LU sur fond clair (5,4:1) */
+  --wa:#25D366;               /* réservé à la pastille de l'icône WhatsApp, jamais en fond de texte */
+
+  /* rôles */
+  --fond:var(--creme); --surface:#fff; --surface-2:#EFEBE3;
+  --texte:var(--encre); --texte-doux:#5E6968; --ligne:#E3DDD2;
+  --sur-soleil:var(--encre);
+
+  /* univers conseil : posé, chaleureux */
+  --accent:var(--canard); --accent-texte:var(--canard); --accent-fort:var(--canard-fonce); --sur-accent:#fff;
+  --haut-fond:var(--canard-fonce); --haut-texte:#fff; --haut-doux:rgb(255 255 255/.82); --haut-accent:var(--soleil);
+  --focus:var(--canard-fonce); --focus-sombre:var(--soleil);
+
+  /* typographie */
+  --f-titre:"Bricolage",ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+  --f-corps:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --titre-graisse:680; --titre-largeur:100%; --titre-approche:-.02em;
+  --t-hero:clamp(2.5rem,1.55rem + 4.6vw,4.75rem);   /* 40 → 76 px */
+  --t-h2:clamp(1.75rem,1.3rem + 2.2vw,2.75rem);     /* 28 → 44 px */
+  --t-h3:clamp(1.1875rem,1.1rem + .45vw,1.375rem);  /* 19 → 22 px */
+  --t-chapo:clamp(1.125rem,1.05rem + .4vw,1.3125rem);/* 18 → 21 px */
+  --t-corps:1.0625rem;                               /* 17 px */
+  --t-petit:.9375rem;                                /* 15 px */
+  --t-sur:.8125rem;                                  /* 13 px, capitales espacées */
+
+  /* espacements (base 4) */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px; --e8:64px; --e9:96px;
+  --section:clamp(56px,8vw,112px);
+  --largeur:1120px; --lecture:64ch;
+
+  /* formes */
+  --r-s:10px; --r-m:18px; --r-l:28px; --r-rond:999px;
+  --ombre:0 1px 2px rgb(11 82 82/.06),0 10px 30px rgb(11 82 82/.09);
+  --ombre-survol:0 2px 4px rgb(11 82 82/.08),0 18px 44px rgb(11 82 82/.14);
+
+  /* mouvement : lent et doux */
+  --duree:.75s; --duree-court:.25s; --courbe:cubic-bezier(.22,1,.36,1);
+  --defile:48s;
+
+  color-scheme:light;
+}
+
+/* ---------- univers MISSIONS : soleil / nuit, atelier, rapide ---------- */
+:root[data-univers="missions"]{
+  --accent:var(--soleil); --accent-texte:var(--ambre); --accent-fort:var(--nuit); --sur-accent:var(--encre);
+  --haut-fond:var(--nuit); --haut-doux:rgb(255 255 255/.8);
+  --focus:var(--nuit);
+  --titre-graisse:800; --titre-largeur:80%; --titre-approche:-.01em;
+  --r-m:10px; --r-l:14px;
+  --ombre:4px 4px 0 var(--nuit); --ombre-survol:7px 7px 0 var(--nuit);
+  --duree:.45s; --courbe:cubic-bezier(.2,.9,.3,1.15);   /* petit rebond, énergie */
+  --defile:28s;
+  --contour:var(--nuit);
+}
+
+/* ---------- mode sombre automatique (+ forçage data-theme) ---------- */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fond:#0B2E2E; --surface:#123A3A; --surface-2:#173F3F;
+    --texte:#F1EEE8; --texte-doux:#A9B8B6; --ligne:#1E4A4A;
+    --accent:#3FA3A3; --accent-texte:#5CC0C0; --accent-fort:#082424;
+    --haut-fond:#082424; --focus:var(--soleil);
+    --ombre:0 0 0 1px #1E4A4A; --ombre-survol:0 0 0 1px #3FA3A3,0 12px 32px rgb(0 0 0/.35);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"])[data-univers="missions"]{
+    --fond:#1C2221; --surface:#2B3231; --surface-2:#333B3A; --ligne:#3D4645;
+    --accent:var(--soleil); --accent-texte:var(--soleil); --accent-fort:#000;
+    --haut-fond:#141918;
+    --ombre:4px 4px 0 #000; --ombre-survol:7px 7px 0 #000; --contour:#59625F;
+  }
+}
+:root[data-theme="dark"]{
+  --fond:#0B2E2E; --surface:#123A3A; --surface-2:#173F3F;
+  --texte:#F1EEE8; --texte-doux:#A9B8B6; --ligne:#1E4A4A;
+  --accent:#3FA3A3; --accent-texte:#5CC0C0; --accent-fort:#082424;
+  --haut-fond:#082424; --focus:var(--soleil);
+  --ombre:0 0 0 1px #1E4A4A; --ombre-survol:0 0 0 1px #3FA3A3,0 12px 32px rgb(0 0 0/.35);
+  color-scheme:dark;
+}
+:root[data-theme="dark"][data-univers="missions"]{
+  --fond:#1C2221; --surface:#2B3231; --surface-2:#333B3A; --ligne:#3D4645;
+  --accent:var(--soleil); --accent-texte:var(--soleil); --accent-fort:#000;
+  --haut-fond:#141918;
+  --ombre:4px 4px 0 #000; --ombre-survol:7px 7px 0 #000; --contour:#59625F;
+}
+
+/* ---------- 2. Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--fond);color:var(--texte);font:400 var(--t-corps)/1.6 var(--f-corps);text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%;display:block}
+a{color:var(--accent-texte);text-underline-offset:.18em;text-decoration-thickness:.08em}
+h1,h2,h3{font-family:var(--f-titre);font-weight:var(--titre-graisse);font-stretch:var(--titre-largeur);
+  letter-spacing:var(--titre-approche);line-height:1.08;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:var(--t-hero);line-height:1.02}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);line-height:1.2}
+p{margin:0 0 1em;text-wrap:pretty}
+.enveloppe{max-width:var(--largeur);margin-inline:auto;padding-inline:16px}
+@media (min-width:760px){.enveloppe{padding-inline:32px}}
+.lecture{max-width:var(--lecture)}
+section{padding-block:var(--section)}
+.alt{background:var(--surface-2)}
+.surtitre{display:inline-flex;align-items:center;gap:8px;font:700 var(--t-sur)/1 var(--f-corps);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent-texte);margin-bottom:var(--e4)}
+.chapo{font-size:var(--t-chapo);line-height:1.5}
+.m-doux{color:var(--texte-doux);font-size:var(--t-petit)}
+.visuellement-cache{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* focus visible : double anneau, lisible sur clair comme sur canard/nuit */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.haut :focus-visible,.entete :focus-visible,.nuit :focus-visible,.final :focus-visible{outline-color:var(--focus-sombre)}
+.lien-evitement{position:absolute;left:16px;top:-60px;z-index:100;background:var(--soleil);color:var(--encre);
+  padding:12px 16px;border-radius:var(--r-s);font-weight:700}
+.lien-evitement:focus{top:12px}
+
+/* ---------- 3. Signalétique des univers ---------- */
+/* pastille : rond canard (conseil) / carré arrondi soleil (missions) */
+.pastille{display:inline-block;width:12px;height:12px;flex:none;border-radius:50%;background:var(--canard);
+  box-shadow:0 0 0 3px rgb(15 107 107/.18)}
+.pastille.missions{border-radius:3px;background:var(--soleil);box-shadow:0 0 0 3px rgb(242 182 48/.25);transform:rotate(45deg) scale(.85)}
+.badge-univers{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:var(--r-rond);
+  font:700 var(--t-petit)/1 var(--f-corps);background:rgb(255 255 255/.1);color:var(--haut-texte);border:1px solid rgb(255 255 255/.22)}
+:root[data-univers="missions"] .badge-univers{background:var(--soleil);color:var(--encre);border-color:var(--soleil);border-radius:6px}
+
+/* motifs de fond */
+.motif-ondes{   /* conseil : ondes de parole qui partent de la bulle */
+  background-image:repeating-radial-gradient(circle at 85% 30%,rgb(255 255 255/.045) 0 2px,transparent 2px 46px)}
+.motif-atelier{ /* missions : papier quadrillé d'atelier */
+  background-image:linear-gradient(rgb(255 255 255/.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgb(255 255 255/.05) 1px,transparent 1px);
+  background-size:24px 24px}
+.ruban{height:8px;background:repeating-linear-gradient(-45deg,var(--soleil) 0 12px,var(--nuit) 12px 24px)} /* signature « express » */
+
+/* ---------- 4. En-tête + sélecteur d'univers ---------- */
+.entete{background:var(--haut-fond);color:var(--haut-texte);position:relative;z-index:30}
+@media (min-width:860px){.entete{position:sticky;top:0}}
+.entete-l{display:flex;align-items:center;gap:var(--e4);min-height:64px}
+.marque{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none;
+  font:var(--titre-graisse) 1.0625rem/1.1 var(--f-titre);font-stretch:var(--titre-largeur)}
+.marque svg{width:40px;height:40px;flex:none}
+.marque .court{display:none}
+@media (max-width:380px){.marque .long{display:none}.marque .court{display:inline}}
+
+.univers{display:flex;padding:4px;gap:4px;border-radius:var(--r-rond);background:rgb(0 0 0/.22);
+  view-transition-name:univers}
+.univers a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;
+  border-radius:var(--r-rond);color:#fff;text-decoration:none;font:600 var(--t-petit)/1 var(--f-corps);
+  transition:background var(--duree-court),color var(--duree-court)}
+.univers a:hover{background:rgb(255 255 255/.1)}
+.univers a[aria-current]{background:var(--creme);color:var(--canard-fonce)}
+.univers a.missions[aria-current]{background:var(--soleil);color:var(--encre)}
+/* mobile : le sélecteur passe en 2e ligne, pleine largeur, deux moitiés */
+@media (max-width:859px){
+  .entete-l{flex-wrap:wrap;padding-bottom:var(--e3)}
+  .univers{order:3;width:100%}
+  .univers a{flex:1;padding:0 10px;white-space:nowrap;font-size:.875rem}
+  .entete .b-entete{display:none}  /* l'action passe dans la barre du bas */
+}
+/* sous-navigation de l'univers (sections du conseil / liste des missions) */
+.sous-nav{border-top:1px solid rgb(255 255 255/.12)}
+.sous-nav ul{display:flex;gap:4px;margin:0;padding:6px 0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.sous-nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;white-space:nowrap;
+  color:var(--haut-doux);text-decoration:none;font-size:var(--t-petit)}
+.sous-nav a:hover,.sous-nav a[aria-current="page"]{color:#fff;background:rgb(255 255 255/.1)}
+.sous-nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--soleil)}
+.ariane{font-size:var(--t-petit);color:var(--haut-doux);margin-bottom:var(--e4)}
+.ariane a{color:inherit}
+
+/* changement d'univers en fondu (navigation entre pages, sans JS ; Chrome, Edge, Safari récents) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* ---------- 5. Boutons ---------- */
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;
+  padding:0 24px;border:0;border-radius:var(--r-rond);cursor:pointer;text-decoration:none;text-align:center;
+  font:700 1rem/1.2 var(--f-corps);transition:transform var(--duree-court) var(--courbe),box-shadow var(--duree-court),background var(--duree-court)}
+.b-principal{background:var(--soleil);color:var(--encre);box-shadow:0 6px 18px rgb(242 182 48/.35)}
+.b-principal:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgb(242 182 48/.45)}
+.b-principal:active{transform:translateY(0)}
+.b-ligne{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.b-ligne:hover{background:rgb(127 127 127/.1)}
+.b-accent{background:var(--accent-fort);color:#fff}
+.b-petit{min-height:44px;padding:0 16px;font-size:var(--t-petit)}
+.b .ico{width:22px;height:22px;flex:none}
+.b .fleche{transition:transform var(--duree-court) var(--courbe)}
+.b:hover .fleche{transform:translateX(4px)}
+/* missions : boutons « atelier », coins francs, ombre décalée qui s'enfonce au clic */
+:root[data-univers="missions"] .b{border-radius:10px}
+:root[data-univers="missions"] .b-principal{box-shadow:4px 4px 0 var(--nuit)}
+:root[data-univers="missions"] .b-principal:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--nuit)}
+:root[data-univers="missions"] .b-principal:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--nuit)}
+:root[data-univers="missions"] .haut .b-principal{box-shadow:4px 4px 0 #000}
+.boutons{display:flex;flex-wrap:wrap;gap:var(--e3);margin-top:var(--e5)}
+@media (max-width:520px){.boutons .b{width:100%}}
+
+/* ---------- 6. Haut de page (commun) ---------- */
+.haut{position:relative;overflow:hidden;background-color:var(--haut-fond);color:var(--haut-texte);
+  padding-block:clamp(40px,7vw,104px) clamp(56px,8vw,120px)}
+.haut .chapo{color:var(--haut-doux);max-width:36ch}
+.haut-grille{display:grid;gap:var(--e6);align-items:center}
+@media (min-width:860px){.haut-grille{grid-template-columns:1.35fr .65fr}}
+.haut-visuel{position:relative;justify-self:center;width:min(100%,340px)}
+@media (max-width:859px){.haut-visuel{position:absolute;right:-14px;top:10px;width:120px}
+  .haut h1{padding-right:72px}}
+.lieu{font-size:var(--t-petit);color:var(--haut-doux);margin-top:var(--e5)}
+
+/* mot clé surligné au feutre (conseil) : le trait se dessine */
+.feutre{background:linear-gradient(transparent 62%,rgb(242 182 48/.55) 62% 92%,transparent 92%) no-repeat 0 0/0% 100%;
+  transition:background-size 1s var(--courbe) .9s;color:inherit}
+.vu .feutre,.vu.feutre{background-size:100% 100%}
+.haut .feutre{color:var(--soleil);background-image:none}  /* sur canard : le mot passe en soleil, ≥ 24 px donc AA */
+/* mot clé tamponné (missions) */
+.tampon{display:inline-block;padding:0 .18em;background:var(--soleil);color:var(--encre);border-radius:6px;transform:rotate(-2deg)}
+
+/* --- CONSEIL : la bulle du logo se dessine, puis « tape » --- */
+.bulle-hero .contour{fill:none;stroke:var(--soleil);stroke-width:4;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:dessine 1.4s var(--courbe) .2s forwards}
+.bulle-hero .point{fill:var(--soleil);transform-box:fill-box;transform-origin:center;opacity:0;
+  animation:apparait .3s 1.4s forwards,tape 1.8s ease-in-out 1.7s infinite}
+.bulle-hero .point:nth-child(2){animation-delay:1.5s,1.95s}
+.bulle-hero .point:nth-child(3){animation-delay:1.6s,2.2s}
+.bulle-hero .halo{fill:rgb(242 182 48/.08)}
+@keyframes dessine{to{stroke-dashoffset:0}}
+@keyframes apparait{to{opacity:1}}
+@keyframes tape{0%,60%,100%{transform:translateY(0);opacity:1}30%{transform:translateY(-18%);opacity:.55}}
+
+/* --- MISSIONS : la bulle se remplit (un document s'écrit), le tampon « 72 h » tombe --- */
+.bulle-remplie .corps{fill:var(--soleil)}
+.bulle-remplie .ligne-ecrite{fill:var(--nuit);transform-box:fill-box;transform-origin:left center;transform:scaleX(0);
+  animation:ecrit 7s var(--courbe) infinite}
+.bulle-remplie .ligne-ecrite:nth-of-type(2){animation-delay:.35s}
+.bulle-remplie .ligne-ecrite:nth-of-type(3){animation-delay:.7s}
+.bulle-remplie .ligne-ecrite:nth-of-type(4){animation-delay:1.05s}
+.bulle-remplie .coche{fill:none;stroke:var(--nuit);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:coche 7s var(--courbe) infinite}
+@keyframes ecrit{0%{transform:scaleX(0)}12%,82%{transform:scaleX(1)}92%,100%{transform:scaleX(0)}}
+@keyframes coche{0%,22%{stroke-dashoffset:1}32%,82%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:1}}
+.delai{position:absolute;right:0;bottom:6%;padding:8px 14px;border:3px solid var(--soleil);border-radius:8px;
+  color:var(--soleil);font:800 1.75rem/1 var(--f-titre);font-stretch:80%;transform:rotate(-8deg);
+  animation:tamponne .5s cubic-bezier(.3,1.6,.5,1) 1.1s both}
+@keyframes tamponne{from{transform:rotate(-8deg) scale(1.8);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+@media (max-width:859px){.delai{display:none}}  /* sur téléphone, le « 72 heures » du titre suffit */
+
+/* pause des animations du haut quand il est hors écran (classe posée par le JS) */
+.haut.repos *{animation-play-state:paused!important}
+
+/* ---------- 7. Apparitions au défilement ---------- */
+.js [data-vu]{opacity:0;transform:translateY(18px);
+  transition:opacity var(--duree) var(--courbe),transform var(--duree) var(--courbe)}
+.js [data-vu].vu{opacity:1;transform:none}
+/* cascade : les enfants arrivent l'un après l'autre */
+.js [data-vu="cascade"]{opacity:1;transform:none}
+.js [data-vu="cascade"]>*{opacity:0;transform:translateY(18px);
+  transition:opacity var(--duree) var(--courbe),transform var(--duree) var(--courbe)}
+.js [data-vu="cascade"].vu>*{opacity:1;transform:none}
+.js [data-vu="cascade"]>:nth-child(2){transition-delay:.08s}
+.js [data-vu="cascade"]>:nth-child(3){transition-delay:.16s}
+.js [data-vu="cascade"]>:nth-child(4){transition-delay:.24s}
+.js [data-vu="cascade"]>:nth-child(n+5){transition-delay:.32s}
+/* titres mot à mot (spans .m créés par le JS) */
+.js [data-mots] .m{display:inline-block;opacity:0;transform:translateY(.45em);
+  transition:opacity .6s var(--courbe),transform .6s var(--courbe);transition-delay:calc(var(--i)*70ms + .1s)}
+.js .vu[data-mots] .m,.js .vu [data-mots] .m{opacity:1;transform:none}
+
+/* ---------- 8. Bandeau défilant des métiers ---------- */
+.defile{overflow:hidden;padding-block:var(--e5);border-block:1px solid var(--ligne);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.defile-piste{display:flex;width:max-content;animation:defile var(--defile) linear infinite}
+.defile:hover .defile-piste,.defile:focus-within .defile-piste{animation-play-state:paused}
+.defile ul{display:flex;gap:var(--e6);margin:0;padding:0 var(--e6) 0 0;list-style:none}
+.defile li{display:flex;align-items:center;gap:var(--e6);white-space:nowrap;
+  font:var(--titre-graisse) clamp(1.25rem,1rem + 1.2vw,2rem)/1 var(--f-titre);font-stretch:var(--titre-largeur);color:var(--texte)}
+.defile li::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+:root[data-univers="missions"] .defile li::after{border-radius:2px;transform:rotate(45deg)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- 9. Cartes ---------- */
+.grille{display:grid;gap:var(--e4)}
+@media (min-width:760px){.grille.deux{grid-template-columns:repeat(2,1fr)}.grille.trois{grid-template-columns:repeat(3,1fr)}}
+.carte{position:relative;background:var(--surface);border-radius:var(--r-m);padding:var(--e5);box-shadow:var(--ombre);
+  transition:transform var(--duree-court) var(--courbe),box-shadow var(--duree-court)}
+.carte>:last-child{margin-bottom:0}
+a.carte,.carte-lien{color:inherit;text-decoration:none}
+.carte-lien:hover,a.carte:hover{transform:translateY(-4px);box-shadow:var(--ombre-survol)}
+:root[data-univers="missions"] .carte{border:2px solid var(--contour)}
+:root[data-univers="missions"] .carte-lien:hover{transform:translate(-3px,-3px)}
+/* toute la carte cliquable, sans imbriquer de liens */
+.carte-lien .etire::after{content:"";position:absolute;inset:0;border-radius:inherit}
+
+/* carte « porte » (les trois portes du conseil) */
+.porte .question{font:var(--titre-graisse) var(--t-h3)/1.25 var(--f-titre);margin-bottom:var(--e3)}
+.porte .bulle-mini{width:44px;height:44px;margin-bottom:var(--e4)}
+
+/* carte de mission : fiche d'atelier */
+.mission{display:flex;flex-direction:column;gap:var(--e3);padding:var(--e5) var(--e5) var(--e4)}
+.mission .delai-pastille{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;
+  background:var(--soleil);color:var(--encre);font:800 var(--t-petit)/1 var(--f-corps)}
+.mission h3{margin:0}
+.mission p{margin:0;color:var(--texte-doux)}
+.mission .aller{margin-top:auto;padding-top:var(--e3);border-top:2px dashed var(--ligne);display:flex;align-items:center;
+  justify-content:space-between;font-weight:700;color:var(--texte);min-height:44px}
+.mission .aller .fleche{transition:transform var(--duree-court) var(--courbe)}
+.mission:hover .aller .fleche{transform:translateX(6px)}
+.etiquette-fictif{display:inline-block;padding:5px 10px;border-radius:var(--r-rond);background:var(--surface-2);
+  color:var(--texte);font:700 .75rem/1 var(--f-corps);letter-spacing:.04em;text-transform:uppercase;margin-bottom:var(--e3)}
+
+/* encadré honnête (promesse, limites) */
+.honnete{border-left:6px solid var(--soleil);background:var(--surface);border-radius:0 var(--r-m) var(--r-m) 0;
+  padding:var(--e5);font-size:var(--t-chapo);line-height:1.5}
+.limites{border:2px solid var(--texte);border-radius:var(--r-m);padding:var(--e5);background:var(--surface)}
+.limites h3{display:flex;align-items:center;gap:10px}
+.limites li{margin-bottom:var(--e2)}
+
+/* listes miroir */
+.coches{list-style:none;padding:0;margin:0 0 1em}
+.coches li{position:relative;padding-left:34px;margin-bottom:var(--e3)}
+.coches li::before{content:"";position:absolute;left:0;top:.2em;width:22px;height:22px;border-radius:50%;
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+:root[data-univers="missions"] .coches li::before{border-radius:5px;background-color:var(--contour)}
+.miroir{list-style:none;padding:0;margin:0}
+.miroir li{font:var(--titre-graisse) var(--t-h2)/1.15 var(--f-titre);font-stretch:var(--titre-largeur);
+  padding-block:var(--e4);border-bottom:1px solid var(--ligne)}
+.miroir li:last-child{border:0}
+
+/* ---------- 10. Étapes qui se dessinent ---------- */
+/* <ol class="etapes" data-vu> <li class="etape"><div>…</div></li> … </ol>
+   Ordre : pastille 1 → trait → pastille 2 → trait → pastille 3 (le trait relie deux pastilles). */
+.etapes{display:grid;gap:var(--e6);margin:0;padding:0;list-style:none;counter-reset:e}
+.etape{position:relative;display:grid;grid-template-columns:48px 1fr;gap:var(--e4);align-items:start;--d:0s}
+.etape::before{counter-increment:e;content:counter(e);position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+  background:var(--soleil);color:var(--encre);font:800 1.25rem/1 var(--f-titre);
+  transition:transform .5s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.etape:not(:last-child)::after{content:"";position:absolute;left:22px;top:48px;bottom:calc(-1*var(--e6));width:4px;border-radius:2px;
+  background:var(--accent);transform-origin:top;transition:transform .45s var(--courbe) calc(var(--d) + .25s)}
+.etape>div{transition:opacity .6s var(--courbe) var(--d),transform .6s var(--courbe) var(--d)}
+.etape:nth-child(2){--d:.6s}.etape:nth-child(3){--d:1.2s}.etape:nth-child(4){--d:1.8s}
+:root[data-univers="missions"] .etape::before{border-radius:10px}
+.js .etapes:not(.vu) .etape::before{transform:scale(0)}
+.js .etapes:not(.vu) .etape::after{transform:scaleY(0)}
+.js .etapes:not(.vu) .etape>div{opacity:0;transform:translateX(12px)}
+.etape .temps{display:inline-block;font:800 var(--t-petit)/1 var(--f-corps);color:var(--accent-texte);margin-bottom:6px}
+@media (min-width:860px){
+  .etapes{grid-auto-flow:column;grid-auto-columns:1fr}
+  .etape{grid-template-columns:1fr}
+  .etape:not(:last-child)::after{left:56px;right:calc(8px - var(--e6));top:22px;bottom:auto;width:auto;height:4px;transform-origin:left}
+  .js .etapes:not(.vu) .etape::after{transform:scaleX(0)}
+}
+
+/* ---------- 11. Bandeau de réassurance ---------- */
+.reassurance{display:grid;gap:var(--e4);margin:0;padding:var(--e5);list-style:none;border-radius:var(--r-l);
+  background:var(--surface);box-shadow:var(--ombre)}
+@media (min-width:760px){.reassurance{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.reassurance li{display:flex;gap:var(--e3);align-items:flex-start;font-weight:600;line-height:1.35}
+.reassurance svg{width:28px;height:28px;flex:none;color:var(--accent-texte)}
+
+/* ---------- 12. FAQ en accordéon <details> ---------- */
+.faq{border-top:1px solid var(--ligne)}
+.faq details{border-bottom:1px solid var(--ligne)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);min-height:56px;padding-block:var(--e4);
+  cursor:pointer;list-style:none;font:700 1.0625rem/1.35 var(--f-corps)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:28px;height:28px;flex:none;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/14px 2.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center/2.5px 14px no-repeat,var(--surface-2);
+  transition:transform var(--duree-court) var(--courbe)}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--soleil);color:var(--encre)}
+.faq summary:hover{color:var(--accent-texte)}
+.faq .reponse{padding:0 0 var(--e5);max-width:var(--lecture)}
+.faq details[open] .reponse{animation:deplie .35s var(--courbe)}
+@keyframes deplie{from{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- 13. Passerelle vers l'autre univers ---------- */
+.passerelle{display:grid;gap:var(--e4);align-items:center;padding:var(--e6);border-radius:var(--r-l);text-decoration:none;
+  background:var(--nuit);color:#fff;transition:transform var(--duree-court) var(--courbe)}
+.passerelle.vers-conseil{background:var(--canard-fonce)}
+.passerelle .surtitre{color:var(--soleil);margin:0}
+.passerelle strong{font:var(--titre-graisse) var(--t-h3)/1.25 var(--f-titre)}
+.passerelle:hover{transform:translateY(-3px)}
+@media (min-width:760px){.passerelle{grid-template-columns:auto 1fr auto}}
+
+/* ---------- 14. Bandeau final + pied de page ---------- */
+.final{background:var(--haut-fond);color:#fff;text-align:center}
+.final h2{font-size:var(--t-hero)}
+.final .bulle-mini{width:72px;margin:0 auto var(--e5)}
+.final .autres{margin-top:var(--e5);color:var(--haut-doux);font-size:var(--t-petit)}
+.final .autres a{color:#fff}
+.pied{padding-block:var(--e7) calc(var(--e7) + 88px + env(safe-area-inset-bottom));font-size:var(--t-petit);color:var(--texte-doux);
+  border-top:1px solid var(--ligne)}
+@media (min-width:760px){.pied{padding-bottom:var(--e7)}}
+.pied-grille{display:grid;gap:var(--e5)}
+@media (min-width:760px){.pied-grille{grid-template-columns:1.4fr 1fr 1fr}}
+.pied h2{font:700 var(--t-petit)/1 var(--f-corps);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--e3);color:var(--texte)}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied a{display:inline-flex;align-items:center;min-height:44px;color:var(--texte-doux)}
+.pied a:hover{color:var(--accent-texte)}
+
+/* ---------- 15. WhatsApp : bouton flottant (≥ 760 px) + bulle d'invitation ---------- */
+.wa-flottant{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;min-height:60px;
+  padding:0 22px 0 8px;border-radius:var(--r-rond);background:var(--encre);color:#fff;text-decoration:none;
+  font:700 1rem/1 var(--f-corps);box-shadow:0 10px 30px rgb(0 0 0/.25);
+  opacity:0;transform:translateY(24px) scale(.9);pointer-events:none;
+  transition:opacity .4s var(--courbe),transform .4s var(--courbe)}
+.flottant-on .wa-flottant{opacity:1;transform:none;pointer-events:auto}
+.wa-flottant .rond{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soleil);color:var(--encre)}
+.wa-flottant .rond svg{width:24px;height:24px}
+.wa-flottant .rond::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--soleil);
+  animation:pulse 9s ease-out 3s infinite}                         /* 2 ondes toutes les 9 s, pas plus */
+@keyframes pulse{0%{transform:scale(1);opacity:.8}10%{transform:scale(1.7);opacity:0}11%{transform:scale(1);opacity:.8}21%,100%{transform:scale(1.7);opacity:0}}
+.wa-flottant:hover{transform:translateY(-2px)}
+@media (max-width:759px){.wa-flottant{display:none}}
+
+.wa-invite{position:fixed;right:24px;bottom:100px;z-index:41;width:min(300px,calc(100vw - 32px));padding:var(--e4) 52px var(--e4) var(--e4);
+  border-radius:18px 18px 4px 18px;background:var(--surface);color:var(--texte);box-shadow:0 14px 40px rgb(0 0 0/.22);
+  font-size:var(--t-petit);line-height:1.45}
+.wa-invite:not([hidden]){animation:invite .45s var(--courbe)}
+.wa-invite .contenu{display:grid}
+.wa-invite .contenu>*{grid-area:1/1}
+.wa-invite .ecrit{display:flex;gap:4px;height:1.45em;align-items:center}
+.wa-invite .ecrit i{width:7px;height:7px;border-radius:50%;background:var(--texte-doux);animation:tape 1s infinite}
+.wa-invite .ecrit i:nth-child(2){animation-delay:.15s}.wa-invite .ecrit i:nth-child(3){animation-delay:.3s}
+.wa-invite:not([hidden]) .ecrit{animation:efface .2s 1.3s forwards}  /* 1,3 s de « … » puis le texte */
+.wa-invite p{margin:0;opacity:0}
+.wa-invite:not([hidden]) p{animation:apparait .3s 1.4s forwards}
+@keyframes efface{to{opacity:0;visibility:hidden}}
+@keyframes invite{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.wa-invite button{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--texte-doux);cursor:pointer;font-size:1.25rem}
+@media (max-width:759px){.wa-invite{right:16px;bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ---------- 16. Barre d'action collante (mobile < 760 px) ---------- */
+.barre-action{position:fixed;inset:auto 0 0;z-index:40;display:flex;gap:var(--e2);
+  padding:var(--e2) 12px calc(var(--e2) + env(safe-area-inset-bottom));
+  background:rgb(247 244 238/.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ligne);
+  transform:translateY(110%);transition:transform .35s var(--courbe)}
+.flottant-on .barre-action{transform:none}
+.barre-action .b{min-height:52px;border-radius:14px}
+.barre-action .b-principal{flex:1;box-shadow:none}
+.barre-action .b-ligne{flex:0 0 auto;padding:0 16px;color:var(--texte)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .barre-action{background:rgb(11 46 46/.92)}}
+:root[data-theme="dark"] .barre-action{background:rgb(11 46 46/.92)}
+@media (min-width:760px){.barre-action{display:none}}
+
+/* ---------- 17. Page client /c/… ---------- */
+.client-bandeau{background:var(--soleil);color:var(--encre);text-align:center;font:700 var(--t-petit)/1.3 var(--f-corps);padding:10px 16px}
+.client-nom{font:var(--titre-graisse) var(--t-hero)/1 var(--f-titre);font-stretch:var(--titre-largeur)}
+.video{position:relative;aspect-ratio:16/9;width:100%;border:0;border-radius:var(--r-l);background:var(--nuit);overflow:hidden}
+.video .lire{position:absolute;inset:0;margin:auto;width:88px;height:88px;border-radius:50%;border:0;background:var(--soleil);color:var(--encre);cursor:pointer;
+  transition:transform var(--duree-court) var(--courbe)}
+.video .lire:hover{transform:scale(1.08)}
+.compte{display:flex;gap:var(--e3);flex-wrap:wrap}
+.compte .carte{flex:1 1 140px;text-align:center}
+.compte b{display:block;font:800 2rem/1.1 var(--f-titre);color:var(--accent-texte)}
+
+/* ---------- 18. Mouvement réduit : tout s'arrête, tout reste visible ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .bulle-hero .contour{stroke-dashoffset:0}
+  .bulle-hero .point,.wa-invite p{opacity:1}
+  .bulle-remplie .ligne-ecrite{animation:none;transform:none}
+  .bulle-remplie .coche{animation:none;stroke-dashoffset:0}
+  .wa-flottant .rond::after{display:none}
+  .wa-invite .ecrit{display:none}
+  .defile{-webkit-mask-image:none;mask-image:none}
+  .defile-piste{animation:none;width:auto}
+  .defile ul{flex-wrap:wrap;gap:var(--e3) var(--e5)}
+  .defile ul[aria-hidden]{display:none}
+  .js [data-vu],.js [data-vu]>*,.js [data-mots] .m,.js .etapes .etape::before,.js .etapes .etape::after,.js .etapes .etape>div{opacity:1!important;transform:none!important}
+  .feutre{background-size:100% 100%}
+  @view-transition{navigation:none}
+}
+@media print{.wa-flottant,.wa-invite,.barre-action,.defile,.haut-visuel{display:none!important}}
+
+/* ---------- 19. Corrections après audit (10/12) ---------- */
+.haut-visuel{pointer-events:none}
+@media (max-width:859px){.haut .ariane{padding-right:112px}.haut .badge-univers{max-width:calc(100% - 112px)}}
+.si-mail{display:none}.via-mail .si-mail{display:inline}
+.porte .etire{position:static}
+.univers a{min-width:0}
+@media (max-width:359px){.univers a{padding:0 6px;font-size:.8125rem}}
+.defile:active .defile-piste{animation-play-state:paused}
+.defile:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.ariane a,.final .autres a,.pied .m-doux a{display:inline-flex;align-items:center;min-height:44px}
+.miroir-petit{list-style:none;padding:0;margin:0}
+.miroir-petit li{position:relative;padding-left:34px;margin-bottom:var(--e3);color:var(--texte-doux)}
+.miroir-petit li::before{content:"✕";position:absolute;left:4px;top:0;color:#C0574D;font-weight:900}
+@media (max-width:759px){.sous-nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+@media (max-width:359px){.univers .pastille{display:none}.univers a{padding:0 4px}}
+/* ---------- 20. Page d'accueil (10/12) ---------- */
+.univers a.accueil[aria-current]{background:var(--creme);color:var(--canard-fonce)}
+.porte-accueil{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:100%;margin:0}
+.porte-accueil strong{font:var(--titre-graisse) var(--t-h3)/1.25 var(--f-titre)}
+.porte-accueil .detail{opacity:.85;font-size:var(--t-petit);line-height:1.5}
+.porte-accueil .fleche{margin-top:auto}
+@media (max-width:759px){.univers a{padding:0 6px;font-size:.8125rem;gap:5px}}
+@media (max-width:399px){.univers .pastille{display:none}}
+.sous-groupe{font-size:var(--t-h3);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding-bottom:10px;border-bottom:2px solid var(--ligne)}
+.sous-groupe .m-doux{font-weight:600}

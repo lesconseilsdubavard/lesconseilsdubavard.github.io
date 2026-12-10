@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr" data-univers="missions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Votre mémoire technique · Les Conseils Du Bavard</title>
+<meta name="theme-color" content="#2B3231">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add("js")</script>
+<script>
+/* ============================================================
+   PAGE CLIENT : on ne modifie QUE ce bloc, puis on enregistre la copie
+   sous c/<nom-impossible-a-deviner>/index.html (ex. c/ratel-7k3p/).
+   Rien de confidentiel ici : la page est invisible sur Google,
+   mais le dépôt GitHub est public.
+   ============================================================ */
+const CLIENT = {
+  entreprise: "Exemple Paysage (entreprise fictive)",
+  code: "exemple",                                                    // repère dans le message WhatsApp
+  dejaGagne: "l'entretien des espaces verts d'une commune voisine",   // marché déjà gagné (BOAMP)
+  acheteur: "Commune de Saint-Exemple",
+  objet: "entretien des espaces verts",
+  lot: "lot 2 : tontes et tailles",
+  dateLimite: "2026-12-21T11:00",                                     // AAAA-MM-JJTHH:MM
+  reference: "BOAMP 26-000000",
+  poidsMemoire: "Le mémoire technique pèse 30 % de la note.",
+  video: "",            // identifiant YouTube « non répertoriée » (ex. "dQw4w9WgXcQ"), sinon vide
+  image: "",            // ou une image (flyer) déposée à côté de ce fichier, ex. "flyer.webp"
+  afficherProposition: true,
+  prix: "690 €",          // HT ou TTC : à préciser après l'avis du conseiller fiscal (voir DECISIONS.md)
+  conditions: "La moitié à la signature du devis, le reste à la remise du mémoire final."
+};
+document.documentElement.dataset.wa = `Bonjour, c'est ${CLIENT.entreprise.replace(/ \(entreprise fictive\)/, "")}. On peut caler l'appel de 30 minutes ? (réf. C-${CLIENT.code})`;
+</script>
+<link rel="stylesheet" href="/bavard.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="client-bandeau">Page préparée pour <span data-c="entreprise"></span></div>
+<header class="entete">
+  <div class="enveloppe entete-l">
+    <a class="marque" href="/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0F6B6B"/><path d="M30 29h40a7.5 7.5 0 0 1 7.5 7.5v23a7.5 7.5 0 0 1-7.5 7.5H47L35.3 76.5V67H30a7.5 7.5 0 0 1-7.5-7.5v-23A7.5 7.5 0 0 1 30 29z" fill="none" stroke="#F2B630" stroke-width="4" stroke-linejoin="round"/><g fill="#F2B630"><circle cx="39.4" cy="48.2" r="4"/><circle cx="50" cy="48.2" r="4"/><circle cx="60.6" cy="48.2" r="4"/></g></svg><span class="long">Les Conseils Du Bavard</span><span class="court">Le Bavard</span></a>
+    <a class="b b-principal b-petit b-entete" href="https://wa.me/33759661717" data-wa>WhatsApp</a>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="haut motif-atelier">
+  <div class="enveloppe lecture">
+    <span class="badge-univers"><span class="pastille missions" style="background:var(--encre);box-shadow:none"></span>Pour vous</span>
+    <p class="client-nom" style="margin:24px 0 8px">Bonjour <span data-c="entreprise"></span>,</p>
+    <p class="chapo">Vous avez déjà gagné <span data-c="dejaGagne"></span>. Ce nouveau marché, vous savez le faire. Laissez-nous rédiger le mémoire pendant que vous restez sur vos chantiers.</p>
+    <div class="boutons" data-sans-flottant><a class="b b-principal" href="https://wa.me/33759661717" data-wa>Caler l'appel de 30 minutes</a></div>
+  </div>
+</section>
+<div class="ruban" aria-hidden="true"></div>
+
+<section>
+  <div class="enveloppe lecture">
+    <span class="surtitre">L'appel d'offres</span>
+    <h1 style="font-size:var(--t-h2)"><span data-c="acheteur"></span> · <span data-c="objet"></span></h1>
+    <p><span data-c="lot"></span> · <span data-c="reference"></span><br><b data-c="poidsMemoire"></b></p>
+    <div class="compte">
+      <div class="carte"><b id="jours">–</b>jours avant la date limite</div>
+      <div class="carte"><b id="date">–</b>date limite de dépôt</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="media">
+  <div class="enveloppe lecture">
+    <span class="surtitre">En une minute</span>
+    <div id="media-zone"></div>
+  </div>
+</section>
+
+<section>
+  <div class="enveloppe lecture">
+    <span class="surtitre">Le calendrier</span>
+    <h2>Ce qui se passe d'ici le dépôt</h2>
+    <ol class="etapes vu" id="frise"></ol>
+    <p class="honnete" style="margin-top:32px">Personne ne peut garantir un marché : le prix et la concurrence ont aussi leur mot à dire. Nous vous promettons un mémoire clair et honnête, qui défend chaque point.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="enveloppe lecture">
+    <span class="surtitre">À préparer</span>
+    <h2>Ce dont nous avons besoin</h2>
+    <ul class="coches">
+      <li>le règlement de la consultation et le CCTP de votre lot ;</li>
+      <li>un ancien mémoire, si vous en avez un ;</li>
+      <li>la liste de votre personnel et de votre matériel ;</li>
+      <li>3 références récentes (les photos sont les bienvenues).</li>
+    </ul>
+    <p class="m-doux">Une pièce manque ? Nous voyons ensemble ce qui est possible avant de commencer.</p>
+  </div>
+</section>
+
+<section id="proposition">
+  <div class="enveloppe lecture">
+    <span class="surtitre">La proposition</span>
+    <div class="carte">
+      <p class="client-nom" data-c="prix" style="font-size:var(--t-h2)"></p>
+      <p data-c="conditions"></p>
+      <p class="m-doux" style="margin:0">Devis émis par Bavard Ventures LLC, signé avant de commencer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact" data-sans-flottant>
+  <div class="enveloppe lecture" style="margin-inline:auto">
+    <h2>On s'appelle une demi-heure ?</h2>
+    <p>Répondez avec un créneau : nous vous rappelons.</p>
+    <div class="boutons" style="justify-content:center"><a class="b b-principal" href="https://wa.me/33759661717" data-wa>Répondre sur WhatsApp</a></div>
+    <p class="autres"><a href="tel:+33759661717">07 59 66 17 17</a> · <a href="mailto:ibalebavard@gmail.com">ibalebavard@gmail.com</a></p>
+    <p class="signature" style="color:var(--soleil)">Les Conseils Du Bavard</p>
+  </div>
+</section>
+</main>
+
+<footer class="pied"><div class="enveloppe">Les Conseils Du Bavard est une marque de Bavard Ventures LLC · <a href="/mentions-legales.html">Mentions légales</a></div></footer>
+
+<a class="wa-flottant" href="https://wa.me/33759661717" data-wa aria-label="Nous écrire sur WhatsApp"><span class="rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>Nous écrire</a>
+<div class="barre-action">
+  <a class="b b-principal" href="https://wa.me/33759661717" data-wa>WhatsApp</a>
+  <a class="b b-ligne" href="tel:+33759661717">Appeler</a>
+</div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.querySelectorAll("[data-c]").forEach(el => el.textContent = CLIENT[el.dataset.c] || "");
+document.title = "Votre mémoire technique · " + CLIENT.entreprise;
+
+// Compte à rebours : la date limite est réelle (celle de l'appel d'offres)
+const limite = new Date(CLIENT.dateLimite);
+const fmt = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+const jours = Math.ceil((limite - new Date()) / 864e5);
+document.getElementById("jours").textContent = jours > 0 ? jours : "0";
+if (jours <= 0) document.querySelector(".compte").remove();
+document.getElementById("date").textContent = limite.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+
+// Calendrier à rebours (repères calculés depuis la date limite)
+const moins = n => new Date(limite.getTime() - n * 864e5);
+const etapes = [
+  ["Cette semaine", "Un échange", "30 minutes, et vous nous transmettez vos documents."],
+  ["72 h après", "Vous recevez le mémoire", "Calé sur les critères du règlement."],
+  ["Avant le " + fmt(moins(3)), "Vous relisez", "Nous ajustons ensemble."],
+  ["Le " + fmt(limite), "Vous déposez", "Sans rush de dernière minute."]
+];
+if (jours < 6) document.getElementById("frise").outerHTML = `<p class="chapo"><b>La date limite approche.</b> Écrivez-nous tout de suite : nous vous dirons franchement si c'est encore faisable.</p>`;
+else document.getElementById("frise").innerHTML = etapes.map(([q, t, p]) => `<li class="etape"><div><span class="temps">${esc(q)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div></li>`).join("");
+
+// Vidéo (chargée au clic seulement), image, ou rien
+const zone = document.getElementById("media-zone");
+if (CLIENT.video) {
+  zone.innerHTML = `<button class="video" type="button" aria-label="Lancer la vidéo" style="width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-l);background:var(--nuit);color:var(--soleil);font:800 2rem/1 var(--f-titre);cursor:pointer">▶ Lancer la vidéo</button>`;
+  zone.querySelector("button").onclick = () => zone.innerHTML = `<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-l)" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CLIENT.video)}?autoplay=1" title="Présentation en une minute" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+} else if (CLIENT.image) zone.innerHTML = `<img src="${esc(CLIENT.image)}" alt="Présentation" style="border-radius:var(--r-l);width:100%">`;
+else if (CLIENT.entreprise.includes("fictive")) zone.innerHTML = `<div class="carte" style="aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border:2px dashed var(--ligne)">Ici, votre vidéo de 60 secondes (YouTube non répertoriée) ou votre flyer.<br>Sur une vraie page, ce bloc disparaît s'il n'y a ni l'un ni l'autre.</div>`;
+else document.getElementById("media").remove();
+
+if (!CLIENT.afficherProposition) document.getElementById("proposition").remove();
+</script>
+<script src="/bavard.js" defer></script>
+</body>
+</html>
