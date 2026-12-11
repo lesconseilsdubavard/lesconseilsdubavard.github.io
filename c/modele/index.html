@@ -33,7 +33,7 @@ const CLIENT = {
 };
 document.documentElement.dataset.wa = `Bonjour, c'est ${CLIENT.entreprise.replace(/ \(entreprise fictive\)/, "")}. On peut caler l'appel de 30 minutes ? (réf. C-${CLIENT.code})`;
 </script>
-<link rel="stylesheet" href="/bavard.css">
+<link rel="stylesheet" href="/bavard.css?v=2">
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -163,6 +163,6 @@ else document.getElementById("media").remove();
 
 if (!CLIENT.afficherProposition) document.getElementById("proposition").remove();
 </script>
-<script src="/bavard.js" defer></script>
+<script src="/bavard.js?v=2" defer></script>
 </body>
 </html>

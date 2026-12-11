@@ -518,3 +518,10 @@ a.carte,.carte-lien{color:inherit;text-decoration:none}
 @media (max-width:399px){.univers .pastille{display:none}}
 .sous-groupe{font-size:var(--t-h3);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding-bottom:10px;border-bottom:2px solid var(--ligne)}
 .sous-groupe .m-doux{font-weight:600}
+/* ---------- 21. Barre de chiffres clés (accueil) ---------- */
+.chiffres-barre{padding-block:28px;background:var(--surface);border-bottom:1px solid var(--ligne)}
+.chiffres{list-style:none;margin:0;padding:0;display:grid;gap:20px 24px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:860px){.chiffres{grid-template-columns:repeat(4,1fr)}}
+.chiffres li{display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:3px solid var(--soleil)}
+.chiffres b{font:var(--titre-graisse) var(--t-h3)/1.15 var(--f-titre);color:var(--accent-texte)}
+.chiffres span{font-size:var(--t-petit);color:var(--texte-doux);line-height:1.4}
