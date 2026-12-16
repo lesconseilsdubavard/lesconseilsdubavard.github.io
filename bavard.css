@@ -5,14 +5,12 @@
    ============================================================ */
 
 /* ---------- 0. Police des titres (auto-hébergée, SIL OFL 1.1) ---------- */
-/* Police Bricolage : à réactiver quand fonts/bricolage-titres.woff2 sera ajouté
 @font-face{
   font-family:"Bricolage";
   src:url("/fonts/bricolage-titres.woff2") format("woff2");
   font-weight:200 800; font-stretch:75% 100%;
   font-display:swap;
 }
-*/
 
 /* ---------- 1. Jetons : charte + univers CONSEIL (défaut) ---------- */
 :root{
