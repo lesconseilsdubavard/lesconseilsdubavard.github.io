@@ -523,3 +523,89 @@ a.carte,.carte-lien{color:inherit;text-decoration:none}
 .chiffres li{display:flex;flex-direction:column;gap:4px;padding-left:14px;border-left:3px solid var(--soleil)}
 .chiffres b{font:var(--titre-graisse) var(--t-h3)/1.15 var(--f-titre);color:var(--accent-texte)}
 .chiffres span{font-size:var(--t-petit);color:var(--texte-doux);line-height:1.4}
+
+/* ---------- 22. Accueil « salons » (maquette du 22/12) ---------- */
+.lien-autres{color:#fff;font-size:var(--t-petit);opacity:.85;text-decoration:underline;text-underline-offset:3px;margin-left:auto;margin-right:12px}
+@media (max-width:759px){.lien-autres{display:none}}
+.haut-salons h1 .feutre{white-space:nowrap}
+.exemple-mois{margin:0;background:var(--surface);border-radius:var(--r-l);box-shadow:var(--ombre);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.exemple-mois figcaption{grid-column:1/-1;font-size:var(--t-petit);color:var(--texte-doux)}
+.exemple-mois figcaption b{color:var(--texte)}
+.tuile{background:var(--surface-2);border-radius:var(--r-m);padding:14px;display:flex;flex-direction:column;gap:4px}
+.tuile b{font:var(--titre-graisse) 1.5rem/1.1 var(--f-titre);color:var(--accent-texte)}
+.tuile.large{grid-column:1/-1}
+.etiquette-tuile{font:700 .75rem/1.2 var(--f-corps);text-transform:uppercase;letter-spacing:.06em;color:var(--texte-doux)}
+.jauge{height:10px;border-radius:999px;background:var(--ligne);overflow:hidden;margin-top:6px}
+.jauge i{display:block;height:100%;width:var(--p);background:var(--soleil);border-radius:inherit;animation:jauge 1.4s cubic-bezier(.2,.9,.3,1) .3s both}
+@keyframes jauge{from{width:0}}
+.tendance{font-size:var(--t-petit);font-weight:600}
+.tendance.baisse{color:var(--accent-texte)}
+.tendance.monte{color:var(--accent-texte)}
+.conseil-du-mois{grid-column:1/-1;background:var(--haut-fond);color:#fff;font-weight:600}
+.conseil-du-mois .etiquette-tuile{color:var(--soleil)}
+.mention-exemple{grid-column:1/-1;margin:0;font-size:.8125rem;color:var(--texte-doux)}
+.prix-carte{display:flex;flex-direction:column;gap:6px}
+.prix-carte b{font:var(--titre-graisse) var(--t-h3)/1.2 var(--f-titre);color:var(--accent-texte)}
+.autres-offres{padding-block:28px;text-align:center}
+@media (prefers-reduced-motion:reduce){.jauge i{animation:none}}
+/* ---------- 23. Boutons métier de l'exemple (22/12) ---------- */
+.metiers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.metier{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ligne);background:var(--surface);color:var(--texte);font:600 .9375rem/1 var(--f-corps);cursor:pointer}
+.metier:hover{border-color:var(--accent-texte)}
+.metier.on{background:var(--canard);border-color:var(--canard);color:#fff}
+.metier:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tendance{color:var(--accent-texte)}
+@media (max-width:420px){.metiers{gap:6px}.metier{padding:0 12px;font-size:.875rem}}
+.conseil-du-mois{min-height:5.6em}
+.exemple-mois .tuile{min-height:7.2em}
+/* ---------- 24. Exemple dans un téléphone (22/12) ---------- */
+.tel{--vert:#34D399;--orange:#FB923C;width:min(100%,340px);margin-inline:auto;padding:10px;border-radius:44px;background:#1b2221;box-shadow:0 30px 60px -20px rgb(11 46 46/.45),inset 0 0 0 2px #3a4544}
+.tel-ecran{position:relative;border-radius:34px;background:radial-gradient(120% 70% at 100% 0,#11605e 0,#0b2e2e 55%);color:#fff;padding:18px 16px 16px;display:grid;gap:10px;overflow:hidden}
+.tel-ecran::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:20px;margin-left:-42px;border-radius:999px;background:#1b2221}
+.tel-entete{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:.8125rem}
+.tel-entete b{display:block;font-size:.9375rem}
+.tel-entete span{opacity:.7}
+.tel-logo{width:34px;height:34px;flex:none}
+.k-ca{position:relative;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:rgb(255 255 255/.07);border-radius:20px;padding:12px}
+.anneau{width:96px;height:96px;transform:rotate(-90deg)}
+.anneau circle{fill:none;stroke-width:12}
+.anneau-fond{stroke:rgb(255 255 255/.14)}
+.anneau-val{stroke:var(--soleil);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.3,1)}
+.anneau-pct{position:absolute;left:12px;top:12px;width:96px;height:96px;display:grid;place-items:center;font:700 1rem/1 var(--f-titre)}
+.k-num{display:block;font:var(--titre-graisse) 1.75rem/1.05 var(--f-titre);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k-num-xl{font-size:2.125rem}
+.k-lab{display:block;font-size:.75rem;opacity:.75;margin-top:3px}
+.k-obj{display:block;font-size:.75rem;opacity:.6}
+.k{display:grid;grid-template-columns:1fr 108px;gap:10px;align-items:center;background:rgb(255 255 255/.07);border-radius:16px;padding:10px 12px;min-height:84px}
+.k-t{display:block;font-size:.75rem;font-weight:700;margin-top:3px}
+.k-t.monte{color:var(--vert)}
+.k-t.surveille{color:var(--orange)}
+.k-viz svg{width:108px;height:34px;overflow:visible}
+.k-viz polyline{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.k-viz.monte polyline{stroke:var(--vert)}.k-viz.monte circle{fill:var(--vert)}
+.k-viz.surveille polyline{stroke:var(--orange)}.k-viz.surveille circle{fill:var(--orange)}
+.pts{display:grid;grid-template-columns:repeat(8,10px);gap:4px;justify-content:end}
+.pts i{width:10px;height:10px;border-radius:50%;background:rgb(255 255 255/.18)}
+.k-viz.monte .pts i.on{background:var(--vert)}
+.k-viz.surveille .pts i.on{background:var(--orange)}
+.barre{position:relative;display:block;height:10px;border-radius:999px;background:rgb(255 255 255/.14)}
+.barre i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--orange)}
+.barre b{position:absolute;top:-5px;width:2px;height:20px;background:#fff;border-radius:1px}
+.k-conseil{background:var(--soleil);color:var(--encre);border-radius:16px;padding:12px 14px;min-height:5.4em}
+.k-conseil span{display:block;font:700 .6875rem/1 var(--f-corps);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.k-conseil b{font:var(--titre-graisse) 1rem/1.3 var(--f-titre)}
+#exemple .mention-exemple{text-align:center;margin-top:10px}
+@media (max-width:380px){.tel{padding:7px;border-radius:38px}.tel-ecran{border-radius:31px;padding:16px 12px 12px}.k-num{font-size:1.5rem}.k-num-xl{font-size:1.75rem}.k{grid-template-columns:1fr 92px}.k-viz svg{width:92px}.pts{grid-template-columns:repeat(8,8px);gap:3px}.pts i{width:8px;height:8px}.k-ca{grid-template-columns:84px 1fr}.anneau,.anneau-pct{width:84px;height:84px}}
+@media (prefers-reduced-motion:reduce){.anneau-val{transition:none}}
+/* resserrage pour garder la longueur de page */
+.tel-ecran{gap:7px;padding:14px 14px 14px}
+.tel-entete{margin-top:16px}
+.k-ca{grid-template-columns:80px 1fr;padding:10px;gap:12px}
+.anneau,.anneau-pct{width:80px;height:80px}
+.anneau-pct{left:10px;top:10px;font-size:.9375rem}
+.k{min-height:0;padding:8px 12px}
+.k-num{font-size:1.5rem}
+.k-num-xl{font-size:1.875rem}
+.k-lab{margin-top:1px}
+.k-conseil{min-height:4.4em;padding:10px 14px}
+.metiers{margin-bottom:10px}
