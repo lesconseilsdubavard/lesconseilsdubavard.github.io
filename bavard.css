@@ -611,3 +611,6 @@ a.carte,.carte-lien{color:inherit;text-decoration:none}
 .metiers{margin-bottom:10px}
 .reseaux{display:flex;gap:14px;margin-top:10px}.reseaux a{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;color:var(--texte-doux);border:1px solid currentColor;transition:color .2s}.reseaux a:hover,.reseaux a:focus-visible{color:var(--texte)}.reseaux svg{width:18px;height:18px}
 .mention-exemple:empty{display:none}
+
+/* Menu : le troisième onglet porte un nom plus long (31/12/2026) */
+@media (max-width:759px){.univers a{flex:1 1 0}.univers a.missions{flex:2.1 1 0}}
