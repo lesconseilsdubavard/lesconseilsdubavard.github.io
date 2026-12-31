@@ -66,21 +66,110 @@
 </section>
 
 <section id="plan">
-  <div class="enveloppe lecture">
-    <span class="surtitre">Ce que tu reçois</span>
-    <h2>Une page. Trois décisions.</h2>
-    <p>Pas un rapport. Une page que tu relis le lundi matin.</p>
-    <div class="carte" style="margin:24px 0">
-      <span class="etiquette-tuile">Restaurant Exemple · le plan</span>
-      <ol style="margin:16px 0 0;padding-left:1.3em">
-        <li style="margin-bottom:18px"><b>Fermer le mardi midi, ouvrir le dimanche soir.</b><br><span class="m-doux">Qui : toi. Quand : dès le mois prochain.<br>Le repère : la recette du dimanche soir, au bout de quatre semaines.</span></li>
-        <li style="margin-bottom:18px"><b>Dix minutes avec l’équipe, chaque lundi.</b><br><span class="m-doux">Qui : ton second. Quand : dès lundi.<br>Le repère : plus une seule commande oubliée dans le mois.</span></li>
-        <li><b>Rappeler ceux qui ont réservé pour un groupe cette année.</b><br><span class="m-doux">Qui : Léa, en salle. Quand : avant la fin du mois.<br>Le repère : deux tables de groupe en plus par mois.</span></li>
-      </ol>
+  <div class="enveloppe grille deux" style="align-items:center">
+    <div>
+      <span class="surtitre">Ce que je regarde</span>
+      <h2>Tout ce qu’on voit. Puis par où commencer.</h2>
+      <ul class="coches">
+        <li><b>Ton équipe</b>, écoutée une personne à la fois.</li>
+        <li><b>Tes clients</b> : ceux qui reviennent, ceux qui repartent.</li>
+        <li><b>Ton lieu et ton organisation</b> : ce qui use, ce qui freine.</li>
+        <li><b>Trois décisions pour commencer.</b> Le reste attend son tour : rien n’est oublié.</li>
+      </ul>
+      <div class="boutons"><a class="b b-principal" href="https://wa.me/33759661717?text=Bonjour%2C%20j%27ai%20une%20entreprise%20et%20l%27audit%20m%27int%C3%A9resse.%20On%20peut%20en%20parler%20%3F%20%28r%C3%A9f.%20S-AUDIT%29" data-wa="Bonjour, j'ai une entreprise et l'audit m'intéresse. On peut en parler ? (réf. S-AUDIT)" ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Parler de mon entreprise</a></div>
+      <p class="m-doux">L’audit, à partir de 690 €.</p>
     </div>
-    <p>Trois décisions, pas dix. Un nom sur chacune. Un repère pour voir que ça avance.</p>
-    <div class="boutons"><a class="b b-principal" href="https://wa.me/33759661717?text=Bonjour%2C%20j%27ai%20une%20entreprise%20et%20l%27audit%20m%27int%C3%A9resse.%20On%20peut%20en%20parler%20%3F%20%28r%C3%A9f.%20S-AUDIT%29" data-wa="Bonjour, j'ai une entreprise et l'audit m'intéresse. On peut en parler ? (réf. S-AUDIT)" ><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Parler de mon entreprise</a></div>
-    <p class="m-doux">L’audit, à partir de 690 €.</p>
+    <div>
+      <div class="metiers" role="group" aria-label="Choisis ce que tu veux voir">
+        <button type="button" class="metier on" data-m="equipe" aria-pressed="true">L’équipe</button>
+        <button type="button" class="metier" data-m="clients" aria-pressed="false">Les clients</button>
+        <button type="button" class="metier" data-m="lieu" aria-pressed="false">Le lieu</button>
+        <button type="button" class="metier" data-m="orga" aria-pressed="false">L’organisation</button>
+        <button type="button" class="metier" data-m="plan" aria-pressed="false">Le plan</button>
+      </div>
+      <div class="tel" aria-label="Exemple de ce qu’un audit fait apparaître">
+        <div class="tel-ecran">
+          <div class="tel-entete">
+            <svg class="tel-logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0F6B6B"/><path d="M30 29h40a7.5 7.5 0 0 1 7.5 7.5v23a7.5 7.5 0 0 1-7.5 7.5H47L35.3 76.5V67H30a7.5 7.5 0 0 1-7.5-7.5v-23A7.5 7.5 0 0 1 30 29z" fill="none" stroke="#F2B630" stroke-width="5" stroke-linejoin="round"/><g fill="#F2B630"><circle cx="39.4" cy="48.2" r="4.5"/><circle cx="50" cy="48.2" r="4.5"/><circle cx="60.6" cy="48.2" r="4.5"/></g></svg>
+            <div><b>Institut Exemple</b><span data-x="sous">4 esthéticiennes écoutées, une par une</span></div>
+          </div>
+          <div class="k-ca">
+            <svg class="anneau" viewBox="0 0 120 120" aria-hidden="true"><circle class="anneau-fond" cx="60" cy="60" r="50"/><circle class="anneau-val" data-x="anneau" cx="60" cy="60" r="50" pathLength="100" style="stroke-dashoffset:0"/></svg>
+            <span class="anneau-pct" data-x="pct">4/4</span>
+            <div class="k-ca-txt">
+              <b class="k-num k-num-xl" data-x="ca" data-num>4 sur 4</b>
+              <span class="k-lab" data-x="calab">ne connaissent pas l’objectif du mois</span>
+              <span class="k-obj" data-x="obj">il n’est écrit nulle part</span>
+            </div>
+          </div>
+          <div class="k" data-k="1"><div class="k-txt"><b class="k-num" data-x="v1" data-num></b><span class="k-lab" data-x="l1"></span><span class="k-t" data-x="t1"></span></div><span class="k-viz" data-x="z1"></span></div>
+          <div class="k" data-k="2"><div class="k-txt"><b class="k-num" data-x="v2" data-num></b><span class="k-lab" data-x="l2"></span><span class="k-t" data-x="t2"></span></div><span class="k-viz" data-x="z2"></span></div>
+          <div class="k" data-k="3"><div class="k-txt"><b class="k-num" data-x="v3" data-num></b><span class="k-lab" data-x="l3"></span><span class="k-t" data-x="t3"></span></div><span class="k-viz" data-x="z3"></span></div>
+          <div class="k-conseil"><span data-x="clab">Ce qu’on décide</span><b data-x="conseil"></b></div>
+        </div>
+      </div>
+      <p class="mention-exemple"></p>
+    </div>
+<script>
+(function(){
+  /* Exemple inventé d'audit d'un institut. s : "monte" (vert, à garder) ou "surveille" (orange, à régler) */
+  var E={
+    equipe:{sous:"4 esthéticiennes écoutées, une par une",p:100,pct:"4/4",ca:"4 sur 4",calab:"ne connaissent pas l’objectif du mois",obj:"il n’est écrit nulle part",
+      k:[{v:"20 min",l:"perdues chaque jour à préparer une cabine",t:"● à régler",s:"surveille",z:["barre",20,5]},
+         {v:"3 sur 4",l:"n’osent pas proposer un soin en plus",t:"● à accompagner",s:"surveille",z:["points",3,4]},
+         {v:"4 sur 4",l:"connaissent leurs clientes par leur prénom",t:"▲ à garder",s:"monte",z:["points",4,4]}],
+      clab:"Ce qu’on décide",conseil:"Un objectif simple, affiché, revu chaque semaine."},
+    clients:{sous:"Un mois de rendez-vous, regardé de près",p:33,pct:"1/3",ca:"1 sur 3",calab:"revient dans les deux mois",obj:"les autres ne sont jamais relancées",
+      k:[{v:"6 par semaine",l:"rendez-vous annulés la veille",t:"● à encadrer",s:"surveille",z:["courbe",[3,4,4,5,6,6]]},
+         {v:"2 sur 10",l:"repartent avec un produit",t:"● objectif 4 sur 10",s:"surveille",z:["points",2,10]},
+         {v:"0",l:"avis demandé après un soin",t:"● à mettre en place",s:"surveille",z:["barre",0.3,10]}],
+      clab:"Ce qu’on décide",conseil:"Un message la veille, et le prochain soin proposé avant de partir."},
+    lieu:{sous:"L’institut, cabine par cabine",p:50,pct:"50 %",ca:"1 cabine",calab:"reste vide la moitié de la semaine",obj:"sur les 3 de l’institut",
+      k:[{v:"12 min",l:"d’attente à l’accueil, en moyenne",t:"● à réduire",s:"surveille",z:["barre",12,5]},
+         {v:"6 mois",l:"que la vitrine n’a pas changé",t:"● à rafraîchir",s:"surveille",z:["courbe",[1,2,3,4,5,6]]},
+         {v:"9 sur 10",l:"clientes disent s’y sentir bien",t:"▲ à garder",s:"monte",z:["points",9,10]}],
+      clab:"Ce qu’on décide",conseil:"Un soin court, le midi, dans la cabine vide."},
+    orga:{sous:"La semaine, les commandes, les habitudes",p:25,pct:"1/4",ca:"1 seule",calab:"personne sait passer les commandes",obj:"et c’est toi",
+      k:[{v:"0",l:"fiche écrite : ouverture, caisse, commandes",t:"● à écrire",s:"surveille",z:["barre",0.3,10]},
+         {v:"3 soirs",l:"par semaine où tu fermes seule",t:"● à partager",s:"surveille",z:["points",3,6]},
+         {v:"2 ruptures",l:"de produit dans le mois",t:"● à anticiper",s:"surveille",z:["courbe",[0,1,1,1,2,2]]}],
+      clab:"Ce qu’on décide",conseil:"Trois fiches d’une page, écrites avec l’équipe."},
+    plan:{sous:"Le plan, sur une page",p:100,pct:"4 mois",ca:"+ 8",calab:"clientes par semaine",obj:"l’objectif, dans 4 mois",
+      k:[{v:"1",l:"Un objectif que toute l’équipe connaît",t:"▲ qui : toi · dès lundi",s:"monte",z:["points",1,3]},
+         {v:"2",l:"Chaque cliente repart avec son prochain soin",t:"▲ qui : chacune · ce mois-ci",s:"monte",z:["points",2,3]},
+         {v:"3",l:"Plus de cabine vide le midi",t:"▲ qui : ta responsable · avant l’été",s:"monte",z:["points",3,3]}],
+      clab:"Et le reste",conseil:"Chaque sujet vu est noté. Il attend son tour."}
+  };
+  var ORDRE=['equipe','clients','lieu','orga','plan'];
+  var R=matchMedia("(prefers-reduced-motion: reduce)").matches, tel=document.querySelector('.tel'), bt=document.querySelectorAll('.metier'), courant='equipe', vu=false, tour=null;
+  function q(k){return tel.querySelector('[data-x="'+k+'"]');}
+  function dessin(z){
+    if(z[0]==='courbe'){var a=z[1],mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),d=(mx-mn)||1,pts=a.map(function(v,i){return (i*20+4)+','+(30-((v-mn)/d)*24)}).join(' ');
+      return '<svg viewBox="0 0 108 34" aria-hidden="true"><polyline points="'+pts+'"/><circle cx="104" cy="'+(30-((a[a.length-1]-mn)/d)*24)+'" r="3.5"/></svg>';}
+    if(z[0]==='points'){var h='';for(var i=0;i<z[2];i++)h+='<i'+(i<z[1]?' class="on"':'')+'></i>';return '<span class="pts">'+h+'</span>';}
+    if(z[0]==='barre'){var v=z[1],c=z[2],m=Math.max(v,c)*1.15;return '<span class="barre"><i style="width:'+(v/m*100)+'%"></i><b style="left:'+(c/m*100)+'%"></b></span>';}
+    return '';
+  }
+  function defile(el,txt,ms){
+    var m=txt.match(/\d+/); el.textContent=txt; if(R||!m||+m[0]===0)return;
+    var fin=+m[0],t0=null; function pas(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=txt.replace(m[0],Math.round(fin*e));if(k<1)requestAnimationFrame(pas);else el.textContent=txt;}
+    requestAnimationFrame(pas); setTimeout(function(){el.textContent=txt;},ms+400);
+  }
+  function anneau(p){var a=q('anneau');if(!R){a.style.transition='none';a.style.strokeDashoffset=100;void a.getBoundingClientRect();a.style.transition='';}a.style.strokeDashoffset=100-p;}
+  function montre(m,anime){
+    var e=E[m]; if(!e)return; courant=m; var ms=anime?900:450;
+    q('sous').textContent=e.sous; q('calab').textContent=e.calab; q('obj').textContent=e.obj; q('pct').textContent=e.pct; q('clab').textContent=e.clab; q('conseil').textContent=e.conseil;
+    defile(q('ca'),e.ca,ms); anneau(e.p);
+    e.k.forEach(function(k,i){var n=i+1;q('l'+n).textContent=k.l;var t=q('t'+n);t.textContent=k.t;t.className='k-t '+k.s;q('z'+n).innerHTML=dessin(k.z);q('z'+n).className='k-viz '+k.s;defile(q('v'+n),k.v,ms);});
+    bt.forEach(function(b){var on=b.getAttribute('data-m')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  }
+  function stop(){if(tour){clearInterval(tour);tour=null;}}
+  bt.forEach(function(b){b.addEventListener('click',function(){stop();montre(b.getAttribute('data-m'),false);});});
+  montre('equipe',false);
+  if('IntersectionObserver' in window&&!R){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!vu){vu=true;montre(courant,true);o.disconnect();
+    tour=setInterval(function(){var i=ORDRE.indexOf(courant);if(i>=ORDRE.length-1){stop();return;}montre(ORDRE[i+1],true);},4200);}},{threshold:.35});o.observe(tel);}
+})();
+</script>
   </div>
 </section>
 
